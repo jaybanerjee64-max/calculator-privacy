@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD CALC - By JR</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:sans-serif;text-align:center;padding:10px}
+h1{color:#FFD700;font-size:28px}
+.card{background:#1e1e1e;padding:15px;margin:12px;border-radius:15px}
+input,select{width:90%;padding:12px;margin:6px;border-radius:8px;border:none;font-size:16px}
+button{width:90%;padding:13px;margin:6px;border:none;border-radius:10px;background:#FFD700;color:black;font-size:17px;font-weight:bold}
+button:active{opacity:0.7}
+.result{color:#00FF88;font-size:20px;font-weight:bold;margin-top:8px}
+#display{font-size:28px;text-align:right}
+.calc-btn{width:22%;padding:15px;margin:3px;background:#333;color:white;font-size:19px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🌍 WORLD CALC</h1>
+<p>By jrdent123 | Made in India</p>
+
+<!-- 1. NORMAL -->
+<div class="card">
+<h2>🧮 Calculator</h2>
+<input id="display" readonly placeholder="0">
+<br>
+<button class="calc-btn" onclick="add('7')">7</button>
+<button class="calc-btn" onclick="add('8')">8</button>
+<button class="calc-btn" onclick="add('9')">9</button>
+<button class="calc-btn" onclick="add('/')">÷</button><br>
+<button class="calc-btn" onclick="add('4')">4</button>
+<button class="calc-btn" onclick="add('5')">5</button>
+<button class="calc-btn" onclick="add('6')">6</button>
+<button class="calc-btn" onclick="add('*')">×</button><br>
+<button class="calc-btn" onclick="add('1')">1</button>
+<button class="calc-btn" onclick="add('2')">2</button>
+<button class="calc-btn" onclick="add('3')">3</button>
+<button class="calc-btn" onclick="add('-')">-</button><br>
+<button class="calc-btn" onclick="add('0')">0</button>
+<button class="calc-btn" onclick="add('.')">.</button>
+<button class="calc-btn" onclick="calc()">=</button>
+<button class="calc-btn" onclick="add('+')">+</button><br>
+<button onclick="clr()">CLEAR</button>
+</div>
+
+<!-- 2. GST -->
+<div class="card">
+<h2>🧾 GST Calculator</h2>
+<input id="gstPrice" type="number" placeholder="Price likho - 1000">
+<select id="gstRate"><option value="18">GST 18%</option><option value="5">GST 5%</option><option value="12">GST 12%</option><option value="28">GST 28%</option></select>
+<button onclick="doGST()">GST Nikalo</button>
+<div class="result" id="gstRes"></div>
+</div>
+
+<!-- 3. DISCOUNT -->
+<div class="card">
+<h2>🛍️ Discount Calculator</h2>
+<input id="disPrice" type="number" placeholder="Price - 2000">
+<input id="disPer" type="number" placeholder="Discount % - 20">
+<button onclick="doDis()">Discount Nikalo</button>
+<div class="result" id="disRes"></div>
+</div>
+
+<!-- 4. EMI -->
+<div class="card">
+<h2>🏦 EMI Calculator</h2>
+<input id="emiLoan" type="number" placeholder="Loan - 100000">
+<input id="emiRate" type="number" placeholder="Interest % - 10">
+<input id="emiYear" type="number" placeholder="Saal - 2">
+<button onclick="doEMI()">EMI Nikalo</button>
+<div class="result" id="emiRes"></div>
+</div>
+
+<!-- 5. AGE -->
+<div class="card">
+<h2>🎂 Age Calculator</h2>
+<input id="birth" type="date">
+<button onclick="doAge()">Age Nikalo</button>
+<div class="result" id="ageRes"></div>
+</div>
+
+<!-- 6. CURRENCY -->
+<div class="card">
+<h2>💵 Currency - World</h2>
+<input id="curAmt" type="number" placeholder="Rupee - 1000">
+<select id="curTo"><option value="0.012">Rupee to Dollar $</option><option value="0.011">Rupee to Euro €</option><option value="83">Dollar to Rupee ₹</option></select>
+<button onclick="doCur()">Convert Karo</button>
+<div class="result" id="curRes"></div>
+</div>
+
+<p>Made with ❤️ in Patna, Bihar</p>
+
+<script>
+function add(v){document.getElementById('display').value+=v}
+function clr(){document.getElementById('display').value=''}
+function calc(){let d=document.getElementById('display');d.value=eval(d.value)}
+function doGST(){let p=+document.getElementById('gstPrice').value;let r=+document.getElementById('gstRate').value;let gst=p*r/100;document.getElementById('gstRes').innerText="GST: ₹"+gst+" | Total: ₹"+(p+gst)}
+function doDis(){let p=+document.getElementById('disPrice').value;let d=+document.getElementById('disPer').value;let save=p*d/100;document.getElementById('disRes').innerText="Bachat: ₹"+save+" | Dena Hai: ₹"+(p-save)}
+function doEMI(){let P=+document.getElementById('emiLoan').value;let r=+document.getElementById('emiRate').value/1200;let n=+document.getElementById('emiYear').value*12;let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);document.getElementById('emiRes').innerText="Har Mahina EMI: ₹"+emi.toFixed(0)}
+function doAge(){let b=new Date(document.getElementById('birth').value);let now=new Date();let age=now.getFullYear()-b.getFullYear();document.getElementById('ageRes').innerText="Aapki Age: "+age+" Saal"}
+function doCur(){let a=+document.getElementById('curAmt').value;let r=+document.getElementById('curTo').value;document.getElementById('curRes').innerText="Result: "+(a*r).toFixed(2)}
+</script>
+</body>
+</html>
